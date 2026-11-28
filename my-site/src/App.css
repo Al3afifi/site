@@ -7,7 +7,7 @@
   /* color: --accent-color2; */
   color: var(--accent2-color);
   opacity: 0.8;
-  text-shadow: 0 1px 4px rgba(0,0,0,1);
+  text-shadow: 0 1px 2px rgba(0,0,0,1);
   z-index: 2;
   pointer-events: none;
 }

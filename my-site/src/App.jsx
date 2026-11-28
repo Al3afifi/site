@@ -26,7 +26,7 @@ const THEMES = [
 
 function App() {
   const [count, setCount] = useState(0)
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'slate');
   const [themeOpen, setThemeOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
