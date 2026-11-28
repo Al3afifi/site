@@ -19,11 +19,22 @@
     z-index: 5;
 }
 
+
+
 #header.scrolled {
     font-size: 25px;
     padding: 0px 10px;
 }
 
+@media(max-width: 600px){
+    #header{
+        font-size: 18px;
+        /* background-color: red; */
+    }
+    #header.scrolled{
+        font-size: 15px;
+    }
+}
 .header-link-container {
     display: flex;
     justify-content: space-between;

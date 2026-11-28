@@ -210,6 +210,7 @@
 
 @media (max-width: 600px) {
   .sunset {
+    top: 43px;
     width: 94vw;
   }
 
@@ -221,7 +222,7 @@
     width: 90vw;
     flex-direction: column;
     align-items: center;
-    transform: translateY(-8%);
+    transform: translateY(-14%);
   }
 
   .headshot {
