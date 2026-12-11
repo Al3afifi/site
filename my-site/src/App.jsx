@@ -93,9 +93,9 @@ function App() {
       </div>
 
       <div className="card bottom-controls">
-        <button onClick={() => setCount((count) => count + 1)}>
+        {/* <button onClick={() => setCount((count) => count + 1)}>
           ADHD fidget button {count}
-        </button>
+        </button> */}
         <div className="theme-dropup">
           {themeOpen && (
             <div className="theme-menu">
