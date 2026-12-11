@@ -1,0 +1,43 @@
+[
+  {
+    "id": 1,
+    "school": "Stony Brook University",
+    "degree": "M.S. in Engineering Artificial Intelligence",
+    "startDate": "January 2026",
+    "endDate": "Present",
+    "gpa": "3.7",
+    "description": [
+      "Graduate focus area covering probabilistic reasoning, machine learning, deep learning algorithms, natural language processing, neural networks, and AI agents."
+    ],
+    "courses": [
+      "Probabilistic Reasoning",
+      "Machine Learning",
+      "Deep Learning Algorithms",
+      "Natural Language Processing",
+      "Neural Networks",
+      "AI Agents"
+    ]
+  },
+  {
+    "id": 2,
+    "school": "Rensselaer Polytechnic Institute",
+    "degree": "B.S. in Computer Science",
+    "startDate": "August 2021",
+    "endDate": "May 2025",
+    "description": [
+      "Completed undergraduate studies in Computer Science with emphasis on distributed systems, cloud computing, parallel computing, and machine learning."
+    ],
+    "courses": [
+      "Cloud Computing & Virtualization",
+      "Distributed Systems & Algorithms",
+      "Operating Systems",
+      "Database Systems",
+      "Parallel Computing",
+      "Network Programming",
+      "Machine Learning from Data",
+      "Network Science",
+      "Linear Algebra",
+      "Graph Theory"
+    ]
+  }
+]

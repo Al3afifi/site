@@ -1,0 +1,15 @@
+
+
+    "id": 2,
+    "company": "Data Annotation Tech",
+    "role": "Software Developer (Freelance)",
+    "startDate": "May 2024",
+    "endDate": "December 2025",
+    "description": [
+      "Developed and evaluated software to train AI and LLMs with precise labels and guidelines to improve response accuracy.",
+      "Focused on debugging and fine-tuning code segments across diverse topics and languages (including Python, Java, JavaScript, and C).",
+      "Created and executed CI/CD LLM evaluation loops, leveraging autonomous AI coding agents to benchmark code generation efficiency and evaluate prompt structures."
+      // Developed software to help train AI and LLM’s on a constant basis in a diverse set of projects. Created high quality labeling and guidelines to train the rapidly evolving ML programs in a wide range of programming languages and behavioral aspects. Freelance work on a project by project basis.
+    ],
+    "skills": ["Python", "Java", "JavaScript", "C", "Machine Learning", "NLP", "LLM Evaluation", "Prompt Engineering", "CI/CD"]
+  

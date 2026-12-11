@@ -1,0 +1,231 @@
+#educations_page {
+    margin-top: 50px;
+    scroll-margin-top: 100px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.educations-container {
+    width: 70vw;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.educations-subheader {
+    font-weight: bold;
+    color: var(--text-color);
+    margin: 20px 0 36px 0;
+}
+
+.educations-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.education-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgb(from var(--accent2-color) r g b / 0.28);
+    text-align: left;
+    transition: border-color 0.25s ease;
+}
+
+.education-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.education-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.education-dates {
+    font-size: 0.95em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent2-color);
+    text-align: right;
+}
+
+.education-gpa {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    padding: 2px 8px;
+    white-space: nowrap;
+}
+
+.education-main {
+    border-left: 3px solid var(--accent-color);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: border-color 0.25s ease;
+}
+
+.education-row:hover .education-main {
+    border-left-color: var(--accent2-color);
+}
+
+.education-title-role {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.education-title {
+    font-weight: 800;
+    font-size: 1.55em;
+    letter-spacing: -0.01em;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.education-role {
+    font-size: 1.1em;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+.education-description-container {
+    width: 100%;
+}
+
+.education-bullets {
+    margin: 8px 0 14px 0;
+    padding-left: 20px;
+    color: var(--text-color);
+    font-size: 1.08em;
+    line-height: 1.5;
+    opacity: 0.92;
+}
+
+.education-bullets li {
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.education-summary {
+    font-size: 1.08em;
+    line-height: 1.5;
+    margin: 8px 0 14px 0;
+    color: var(--text-color);
+    text-align: left;
+    opacity: 0.92;
+}
+
+.education-skills {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.education-skill {
+    font-size: 0.9em;
+    color: var(--text-color-old);
+    padding: 2px 6px;
+    box-shadow: 1px 2px 2px 0px var(--accent2-color);
+    background-color: var(--background2-color);
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.education-skill:hover {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    cursor: pointer;
+    transform: scale(1.05);
+    box-shadow: none;
+}
+
+.education-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.education-button {
+    border: var(--text-color) 1.5px solid;
+    border-radius: 8px;
+    padding: 0.2em 0.8em;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.95em;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.education-button:hover {
+    background-color: var(--text-color);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: scale(1.08);
+}
+
+@media (max-width: 900px) {
+    .educations-container {
+        width: 90vw;
+        padding: 16px;
+    }
+
+    .education-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .education-aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        padding-top: 0;
+    }
+
+    .education-dates {
+        text-align: left;
+    }
+
+    .education-main {
+        padding-left: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .educations-container {
+        width: 94vw;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .education-main {
+        padding-left: 14px;
+    }
+}
