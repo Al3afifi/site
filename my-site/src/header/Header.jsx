@@ -40,7 +40,7 @@ function Header() {
                 optionsOverride={HEADER_PARTICLE_OVERRIDES}
             />
             <div className='header-link-container'>
-                <a className='header-link' href='/'>Home</a>
+                <a className='header-link' href='#top'>Home</a>
             </div>
             <div className='header-link-container'>
                 <a className='header-link' href='#about_page'>About</a>

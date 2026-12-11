@@ -19,11 +19,22 @@
     z-index: 5;
 }
 
+
+
 #header.scrolled {
     font-size: 25px;
     padding: 0px 10px;
 }
 
+@media(max-width: 600px){
+    #header{
+        font-size: 18px;
+        /* background-color: red; */
+    }
+    #header.scrolled{
+        font-size: 15px;
+    }
+}
 .header-link-container {
     display: flex;
     justify-content: space-between;
@@ -50,19 +61,41 @@
 
 #header.scrolled .header-link-container {
     padding: 0px;
-    gap: 2px;
+    gap: 10px;
 }
 
 .header-link{
     all:unset;
+    position: relative;
     color: var(--text-color);
     padding: 0.1em;
     
     border: 1px solid transparent;
     border-radius: 8px;
 
-    background-color: rgb(from var(--background-color) r g b / 0.8);;
+    background-color: rgb(from var(--background-color) r g b / 0.8);
+
+
+    /* border-right: 1px solid rgb(from var(--accent-color) r g b / 0.35);
+    border-left: 1px solid rgb(from var(--accent-color) r g b / 0.35);
+     */
+
     
+}
+
+.header-link:not(:first-child){
+    /* border-left: 1px solid var(--accent-color); */
+}
+
+#header.scrolled .header-link:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: linear-gradient(rgb(from var(--accent2-color) r g b / 0.35), rgb(from var(--background2-color) r g b / 0.35));
+    pointer-events: none;
 }
 
 .header-link:hover {
