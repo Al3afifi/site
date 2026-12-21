@@ -1,7 +1,7 @@
 import './Educations.css';
 import educationsData from './educations.json';
 
-function Educations() {
+function Educations({ onSelectSkill, matchesSkill }) {
     const getDateDisplay = (edu) => {
         if (edu.startDate && edu.endDate) {
             return `${edu.startDate} - ${edu.endDate}`;
@@ -57,11 +57,32 @@ function Educations() {
 
                                     {tags && tags.length > 0 && (
                                         <div className="education-skills">
-                                            {tags.map((item, i) => (
-                                                <span key={i} className="education-skill">
-                                                    {item}
-                                                </span>
-                                            ))}
+                                            {tags.map((item, i) => {
+                                                const matched = matchesSkill ? matchesSkill(item) : false;
+                                                const interactive = Boolean(onSelectSkill);
+                                                return (
+                                                    <span
+                                                        key={i}
+                                                        className={`education-skill ${matched ? 'is-skill-match' : ''}`.trim()}
+                                                        role={interactive ? 'button' : undefined}
+                                                        tabIndex={interactive ? 0 : undefined}
+                                                        aria-pressed={interactive ? matched : undefined}
+                                                        onClick={interactive ? () => onSelectSkill(item) : undefined}
+                                                        onKeyDown={
+                                                            interactive
+                                                                ? (e) => {
+                                                                      if (e.key === 'Enter' || e.key === ' ') {
+                                                                          e.preventDefault();
+                                                                          onSelectSkill(item);
+                                                                      }
+                                                                  }
+                                                                : undefined
+                                                        }
+                                                    >
+                                                        {item}
+                                                    </span>
+                                                );
+                                            })}
                                         </div>
                                     )}
 

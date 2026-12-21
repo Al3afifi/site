@@ -221,3 +221,11 @@ button:focus-visible {
   background-color: rgba(0, 0, 0, 0.4);
   border-radius: 4px;
 } */ 
+
+html[data-edition="classicEvolved"] {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-size: 0.8em;
+    }
+    html[data-edition] body { min-width: 0; display: block; }
+    html[data-edition] #root { width: 100%; max-width: 100%; margin: 0; text-align: center; }

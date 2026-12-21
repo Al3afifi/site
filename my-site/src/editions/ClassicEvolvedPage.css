@@ -1,0 +1,663 @@
+.classic-evolved {
+  /* Single shared scroll progress (0 at top -> 1 after shrink distance)
+     drives BOTH the header and the hero image in the exact same rAF tick */
+  --ce-p: 0;
+  --ce-hdr-hide: 0;
+  --ce-inset-x: 10%;
+  --ce-hdr-top-h: 62px;
+  --ce-hdr-fs-start: 30px;
+  --ce-hdr-fs-delta: 6px;
+  --ce-hdr-pad-start: 10px;
+  --ce-hdr-gap-start: 20px;
+  --ce-hdr-gap-delta: 10px;
+
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  text-align: center;
+  overflow-x: clip;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================================
+   Header synced directly to --ce-p, then hides on desktop
+   once scrolled past the hero image (left nav takes over)
+   ========================================================= */
+.classic-evolved #header,
+.classic-evolved #header.scrolled {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: max(2.5vw, env(safe-area-inset-right, 0px));
+  padding-left: max(2.5vw, env(safe-area-inset-left, 0px));
+  padding-bottom: 4px;
+  font-size: calc(var(--ce-hdr-fs-start) - var(--ce-p) * var(--ce-hdr-fs-delta));
+  line-height: 1.25;
+  background-color: rgb(from var(--background-color) r g b / calc(1 - var(--ce-p) * 0.06));
+  backdrop-filter: blur(calc(var(--ce-p) * 8px));
+  -webkit-backdrop-filter: blur(calc(var(--ce-p) * 8px));
+  border-bottom: 1px solid rgb(from var(--accent2-color) r g b / calc(var(--ce-p) * 0.25));
+  transform: translateY(calc(var(--ce-hdr-hide) * -100%));
+  opacity: calc(1 - var(--ce-hdr-hide));
+  transition: none;
+  z-index: 20;
+}
+
+.classic-evolved.is-past-hero #header {
+  pointer-events: none;
+}
+
+.classic-evolved #header .header-link-container,
+.classic-evolved #header.scrolled .header-link-container {
+  padding: calc((1 - var(--ce-p)) * var(--ce-hdr-pad-start)) 0 2px;
+  gap: calc(var(--ce-hdr-gap-start) - var(--ce-p) * var(--ce-hdr-gap-delta));
+  background-color: transparent;
+  border-radius: 0;
+  transition: none;
+}
+
+.classic-evolved #header .header-particles,
+.classic-evolved #header .header-particles.header-particles-hidden {
+  opacity: max(0, calc(1 - var(--ce-p) * 1.45));
+  pointer-events: none;
+  transition: none;
+}
+
+.classic-evolved #header .header-link {
+  background-color: rgb(from var(--background-color) r g b / calc(0.55 - var(--ce-p) * 0.35));
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.classic-evolved #header .header-link:not(:last-child)::after,
+.classic-evolved #header.scrolled .header-link:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: calc((var(--ce-hdr-gap-start) - var(--ce-p) * var(--ce-hdr-gap-delta)) * -0.5);
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  opacity: var(--ce-p);
+  background: linear-gradient(
+    rgb(from var(--accent2-color) r g b / 0.4),
+    rgb(from var(--background2-color) r g b / 0.4)
+  );
+  pointer-events: none;
+}
+
+/* On desktop the header hides after the hero, so less scroll offset is needed */
+.classic-evolved #about_page,
+.classic-evolved #experiences_page,
+.classic-evolved #projects_page,
+.classic-evolved #educations_page,
+.classic-evolved #contact_page {
+  scroll-margin-top: 24px;
+}
+
+/* =========================================================
+   Edge-to-edge hero image (starts below header) that pulls in on scroll
+   ========================================================= */
+.ce-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
+  max-height: 1080px;
+  padding-top: calc(var(--ce-hdr-top-h) + env(safe-area-inset-top, 0px));
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+}
+
+.ce-hero-media {
+  position: absolute;
+  top: calc(var(--ce-hdr-top-h) + env(safe-area-inset-top, 0px));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  clip-path: inset(
+    0
+    calc(var(--ce-p) * var(--ce-inset-x))
+    0
+    calc(var(--ce-p) * var(--ce-inset-x))
+  );
+  will-change: clip-path;
+  pointer-events: none;
+}
+
+.ce-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.95;
+  transform: scale(calc(1.06 - var(--ce-p) * 0.06));
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.ce-home {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0
+    max(calc(var(--ce-p) * var(--ce-inset-x) + clamp(16px, 3vw, 36px)), env(safe-area-inset-right, 0px))
+    clamp(24px, 6vh, 64px)
+    max(calc(var(--ce-p) * var(--ce-inset-x) + clamp(16px, 3vw, 36px)), env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.ce-title-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  transform: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.ce-title {
+  margin: 0;
+  text-align: left;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.ce-quick-access {
+  margin-left: 0;
+  margin-top: 0.4em;
+  flex-wrap: wrap;
+}
+
+.ce-credit-row {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px
+    max(calc(var(--ce-p) * var(--ce-inset-x) + 8px), env(safe-area-inset-right, 0px))
+    0
+    max(calc(var(--ce-p) * var(--ce-inset-x) + 8px), env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ce-sunset-credit {
+  position: static;
+  right: auto;
+  text-align: right;
+}
+
+/* =========================================================
+   Full-width particles band aligned behind Projects section
+   ========================================================= */
+.ce-split-outer {
+  position: relative;
+  width: 100%;
+}
+
+.ce-full-particles-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Split layout below hero: project-card-styled left nav card
+   ========================================================= */
+.ce-split-body {
+  position: relative;
+  z-index: 1;
+  width: min(94vw, 1380px);
+  margin: 0 auto;
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: 275px minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+  box-sizing: border-box;
+}
+
+.ce-sidebar-col {
+  position: sticky;
+  top: 28px;
+  z-index: 6;
+}
+
+/* Styled like a hovered .project-box (lifted + wider spread),
+   paired with the non-hovered .project-box shadow color (--accent-color) */
+.ce-nav-card {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 8px;
+  padding: 24px;
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 8px -4px var(--accent2-color);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.ce-nav-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ce-nav-avatar {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 20%;
+  flex-shrink: 0;
+}
+
+.ce-nav-name-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ce-nav-name {
+  font-size: 1.15em;
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--text-color);
+}
+
+.ce-nav-role {
+  font-size: 0.95em;
+  color: var(--accent-color);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.ce-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ce-nav-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-color);
+  background-color: transparent;
+  box-shadow: none;
+  font-size: 1.08em;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.2s ease;
+}
+
+.ce-nav-link:hover {
+  color: var(--accent-color);
+}
+
+/* Highlighted tab styled like an idle .project-box (shape/offset),
+   paired with the hovered .project-box shadow color (--background2-color) */
+.ce-nav-link.is-active {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow: 0px 6px 8px -4px var(--background2-color);
+}
+
+.ce-nav-quick {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 12px;
+}
+
+.ce-nav-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgb(from var(--text-color) r g b / 0.32);
+  border-radius: 6px;
+  padding: 0.24em 0.65em;
+  color: var(--text-color);
+  font-size: 0.9em;
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0.82;
+  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ce-nav-quick-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.ce-nav-quick-btn:hover {
+  opacity: 1;
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+/* Subtle active skill filter readout */
+.ce-skill-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.ce-skill-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.2em 0.55em;
+  border: 1px solid var(--accent2-color);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ce-skill-filter:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.ce-skill-clear-all {
+  padding: 0.15em 0.35em;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 0.82em;
+  font-weight: 500;
+  opacity: 0.72;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.ce-skill-clear-all:hover {
+  opacity: 1;
+  color: var(--accent-color);
+  border-color: transparent;
+}
+
+.ce-mobile-skill-filter {
+  display: none;
+}
+
+/* Keep classic sections cleanly sized inside the split right column */
+.ce-main-col {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+/* Stack About + Skills so About paragraphs keep full readable width,
+   and display Skills as compact horizontal rows underneath */
+.ce-main-col #about_page {
+  min-height: 0;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ce-main-col .about-container {
+  flex: none;
+  width: 100%;
+  max-width: 1040px;
+  padding: 20px 20px 8px;
+  box-sizing: border-box;
+}
+
+.ce-main-col .about-summary {
+  margin: 12px 0;
+}
+
+.ce-main-col .about-skills-section {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0;
+  padding: 8px 20px 20px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.ce-skill-hi {
+  padding: 0 8px 0 0;
+  font-size: 0.95em;
+  color: var(--text-color);
+}
+
+.ce-main-col .about-skills-group {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgb(from var(--accent2-color) r g b / 0.2);
+}
+
+.ce-main-col .about-skills-group:last-child {
+  border-bottom: none;
+}
+
+.ce-main-col .about-skills-group > h3 {
+  margin: 0;
+  font-size: 1em;
+  text-align: left;
+  opacity: 0.9;
+}
+
+.ce-main-col .about-skills-subsection {
+  width: auto;
+  justify-content: flex-start;
+  padding: 2px 0;
+  gap: 8px;
+  box-shadow: none;
+}
+
+/* Interactive skill pills across About, Experience, Projects, and Education */
+.classic-evolved .about-skill,
+.classic-evolved .experience-skill,
+.classic-evolved .project-skill,
+.classic-evolved .education-skill {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Skill highlight state (never dims or greys out other cards) */
+.classic-evolved .about-skill.is-skill-match,
+.classic-evolved .experience-skill.is-skill-match,
+.classic-evolved .project-skill.is-skill-match,
+.classic-evolved .education-skill.is-skill-match {
+  background-color: var(--accent-color);
+  color: #fefae0;
+  box-shadow: 0 0 0 1.5px var(--accent2-color);
+  transform: scale(1.04);
+}
+
+.classic-evolved .experience-box.has-skill-match,
+.classic-evolved .project-box.has-skill-match {
+  box-shadow: 0px 8px 12px -2px var(--accent2-color);
+}
+
+.ce-main-col .experiences-container,
+.ce-main-col .projects-container,
+.ce-main-col .educations-container {
+  width: 100%;
+  max-width: 1040px;
+  box-sizing: border-box;
+}
+
+.ce-main-col .contact-divider {
+  width: 100%;
+  max-width: 1040px;
+}
+
+.ce-main-col .contact-section {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   Responsive breakpoints matching Classic widths
+   ========================================================= */
+@media (max-width: 1100px) {
+  .classic-evolved {
+    --ce-inset-x: 5%;
+  }
+}
+
+/* Mobile & Tablet: no left nav card, so keep the top header always visible */
+@media (max-width: 1024px) {
+  .classic-evolved #header,
+  .classic-evolved #header.scrolled,
+  .classic-evolved.is-past-hero #header {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .classic-evolved #about_page,
+  .classic-evolved #experiences_page,
+  .classic-evolved #projects_page,
+  .classic-evolved #educations_page,
+  .classic-evolved #contact_page {
+    scroll-margin-top: 68px;
+  }
+
+  .ce-split-body {
+    width: 100%;
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+
+  .ce-sidebar-col {
+    display: none;
+  }
+
+  .ce-mobile-skill-filter {
+    display: flex;
+    justify-content: center;
+    padding: 14px 0 0;
+  }
+
+  .ce-main-col .about-container,
+  .ce-main-col .about-skills-section,
+  .ce-main-col .experiences-container,
+  .ce-main-col .projects-container,
+  .ce-main-col .educations-container,
+  .ce-main-col .contact-divider {
+    width: 90vw;
+  }
+}
+
+@media (max-width: 720px) {
+  .ce-main-col .about-skills-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .classic-evolved {
+    --ce-inset-x: 3%;
+    --ce-hdr-top-h: 44px;
+    --ce-hdr-fs-start: 19px;
+    --ce-hdr-fs-delta: 3px;
+    --ce-hdr-pad-start: 6px;
+    --ce-hdr-gap-start: 12px;
+    --ce-hdr-gap-delta: 6px;
+  }
+
+  .ce-hero {
+    min-height: 420px;
+  }
+
+  .ce-home {
+    padding-bottom: clamp(22px, 5vh, 44px);
+  }
+
+  .ce-main-col .about-container,
+  .ce-main-col .about-skills-section,
+  .ce-main-col .experiences-container,
+  .ce-main-col .projects-container,
+  .ce-main-col .educations-container,
+  .ce-main-col .contact-divider {
+    width: 94vw;
+  }
+
+  .ce-title-container {
+    flex-direction: column;
+    align-items: center;
+    transform: none;
+  }
+
+  .ce-title {
+    text-align: center;
+  }
+
+  .ce-title > h1 {
+    font-size: 2.2em;
+  }
+
+  .ce-quick-access {
+    justify-content: center;
+    margin: 0.5em auto 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .classic-evolved {
+    --ce-hdr-top-h: 40px;
+    --ce-hdr-fs-start: 17px;
+    --ce-hdr-fs-delta: 2px;
+    --ce-hdr-gap-start: 8px;
+    --ce-hdr-gap-delta: 3px;
+  }
+
+  .ce-title > h1 {
+    font-size: 1.9em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-hero-media,
+  .ce-hero-img {
+    will-change: auto;
+  }
+}

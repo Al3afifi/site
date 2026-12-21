@@ -1,7 +1,7 @@
 import './Experiences.css';
 import experiencesData from './experiences.json';
 
-function Experiences() {
+function Experiences({ onSelectSkill, matchesSkill }) {
     const getDateDisplay = (exp) => {
         if (exp.startDate && exp.endDate) {
             return `${exp.startDate} - ${exp.endDate}`;
@@ -22,9 +22,16 @@ function Experiences() {
                         const role = experience.role || experience.myTitle;
                         const dates = getDateDisplay(experience);
                         const hasLinks = experience.links || experience.link;
+                        const hasMatch =
+                            matchesSkill && Array.isArray(experience.skills)
+                                ? experience.skills.some((s) => matchesSkill(s))
+                                : false;
 
                         return (
-                            <div key={experience.id || index} className="experience-box">
+                            <div
+                                key={experience.id || index}
+                                className={`experience-box ${hasMatch ? 'has-skill-match' : ''}`.trim()}
+                            >
                                 <div className="experience-header">
                                     <div className="experience-title-role">
                                         <h3 className="experience-title">{title}</h3>
@@ -47,11 +54,32 @@ function Experiences() {
 
                                 {experience.skills && experience.skills.length > 0 && (
                                     <div className="experience-skills">
-                                        {experience.skills.map((skill, i) => (
-                                            <span key={i} className="experience-skill">
-                                                {skill}
-                                            </span>
-                                        ))}
+                                        {experience.skills.map((skill, i) => {
+                                            const matched = matchesSkill ? matchesSkill(skill) : false;
+                                            const interactive = Boolean(onSelectSkill);
+                                            return (
+                                                <span
+                                                    key={i}
+                                                    className={`experience-skill ${matched ? 'is-skill-match' : ''}`.trim()}
+                                                    role={interactive ? 'button' : undefined}
+                                                    tabIndex={interactive ? 0 : undefined}
+                                                    aria-pressed={interactive ? matched : undefined}
+                                                    onClick={interactive ? () => onSelectSkill(skill) : undefined}
+                                                    onKeyDown={
+                                                        interactive
+                                                            ? (e) => {
+                                                                  if (e.key === 'Enter' || e.key === ' ') {
+                                                                      e.preventDefault();
+                                                                      onSelectSkill(skill);
+                                                                  }
+                                                              }
+                                                            : undefined
+                                                    }
+                                                >
+                                                    {skill}
+                                                </span>
+                                            );
+                                        })}
                                     </div>
                                 )}
 

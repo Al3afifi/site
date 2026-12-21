@@ -2,8 +2,36 @@ import { useState } from 'react'
 import './About.css'
 import skills from './skills.json'
 
-function About() {
+function About({ onSelectSkill, matchesSkill }) {
     const [expanded, setExpanded] = useState(false);
+
+    const renderSkill = (skill) => {
+        const matched = matchesSkill ? matchesSkill(skill) : false;
+        const interactive = Boolean(onSelectSkill);
+
+        return (
+            <span
+                className={`about-skill ${matched ? 'is-skill-match' : ''}`.trim()}
+                key={skill}
+                role={interactive ? 'button' : undefined}
+                tabIndex={interactive ? 0 : undefined}
+                aria-pressed={interactive ? matched : undefined}
+                onClick={interactive ? () => onSelectSkill(skill) : undefined}
+                onKeyDown={
+                    interactive
+                        ? (e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  onSelectSkill(skill);
+                              }
+                          }
+                        : undefined
+                }
+            >
+                {skill}
+            </span>
+        );
+    };
 
     return (
         <div id='about_page'>
@@ -38,45 +66,35 @@ function About() {
                 <div className='about-skills-group'>
                     <h3>Programming Languages</h3>
                     <div className='about-skills-subsection'>
-                    {skills.Prog.map(skill => (
-                        <span className='about-skill' key={skill}>{skill}</span>
-                    ))}
+                    {skills.Prog.map(renderSkill)}
                     </div>
                 </div>
 
                 <div className='about-skills-group'>
                     <h3>Software/Tools</h3>
                     <div className='about-skills-subsection'>
-                    {skills['Soft:'].map(skill => (
-                        <span className='about-skill' key={skill}>{skill}</span>
-                    ))}
+                    {skills['Soft:'].map(renderSkill)}
                     </div>
                 </div>
 
                 <div className='about-skills-group'>
                     <h3>Libraries</h3>
                     <div className='about-skills-subsection'>
-                    {skills.Libraries.map(skill => (
-                        <span className='about-skill' key={skill}>{skill}</span>
-                    ))}
+                    {skills.Libraries.map(renderSkill)}
                     </div>
                 </div>
 
                 <div className='about-skills-group'>
                     <h3>Concepts/Paradigms</h3>
                     <div className='about-skills-subsection'>
-                    {skills.Paradigms.map(skill => (
-                        <span className='about-skill' key={skill}>{skill}</span>
-                    ))}
+                    {skills.Paradigms.map(renderSkill)}
                     </div>
                 </div>
 
                 <div className='about-skills-group'>
                     <h3>Spoken Languages</h3>
                     <div className='about-skills-subsection'>
-                    {skills.Lang.map(lang => (
-                        <span className='about-skill' key={lang}>{lang}</span>
-                    ))}
+                    {skills.Lang.map(renderSkill)}
                     </div>
                 </div>
             </div>

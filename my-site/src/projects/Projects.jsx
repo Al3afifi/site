@@ -2,10 +2,10 @@ import './Projects.css';
 import projectsData from './projects.json';
 import ParticlesBackground from '../components/ParticlesBackground';
 
-function Projects({ theme }) {
+function Projects({ theme, showParticles = true, onSelectSkill, matchesSkill }) {
     return (
         <div id="projects_page">
-            <ParticlesBackground id="particles-js" theme={theme} />
+            {showParticles && <ParticlesBackground id="particles-js" theme={theme} />}
 
 
             <div className="projects-container">
@@ -14,9 +14,16 @@ function Projects({ theme }) {
                     {projectsData.map((project, index) => {
                         const role = project.myTitle || project.role;
                         const hasLinks = project.links || project.link;
+                        const hasMatch =
+                            matchesSkill && Array.isArray(project.skills)
+                                ? project.skills.some((s) => matchesSkill(s))
+                                : false;
 
                         return (
-                            <div key={project.id || index} className="project-box">
+                            <div
+                                key={project.id || index}
+                                className={`project-box ${hasMatch ? 'has-skill-match' : ''}`.trim()}
+                            >
                                 <div className="project-header">
                                     <h3 className="project-title">{project.title}</h3>
                                     {role && <span className="project-role">{role}</span>}
@@ -36,11 +43,32 @@ function Projects({ theme }) {
 
                                 {project.skills && project.skills.length > 0 && (
                                     <div className="project-skills">
-                                        {project.skills.map((skill, i) => (
-                                            <span key={i} className="project-skill">
-                                                {skill}
-                                            </span>
-                                        ))}
+                                        {project.skills.map((skill, i) => {
+                                            const matched = matchesSkill ? matchesSkill(skill) : false;
+                                            const interactive = Boolean(onSelectSkill);
+                                            return (
+                                                <span
+                                                    key={i}
+                                                    className={`project-skill ${matched ? 'is-skill-match' : ''}`.trim()}
+                                                    role={interactive ? 'button' : undefined}
+                                                    tabIndex={interactive ? 0 : undefined}
+                                                    aria-pressed={interactive ? matched : undefined}
+                                                    onClick={interactive ? () => onSelectSkill(skill) : undefined}
+                                                    onKeyDown={
+                                                        interactive
+                                                            ? (e) => {
+                                                                  if (e.key === 'Enter' || e.key === ' ') {
+                                                                      e.preventDefault();
+                                                                      onSelectSkill(skill);
+                                                                  }
+                                                              }
+                                                            : undefined
+                                                    }
+                                                >
+                                                    {skill}
+                                                </span>
+                                            );
+                                        })}
                                     </div>
                                 )}
 

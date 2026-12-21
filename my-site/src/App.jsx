@@ -9,6 +9,8 @@ import About from './about/About.jsx'
 import Experiences from './experiences/Experiences.jsx'
 import Projects from './projects/Projects.jsx'
 import Educations from './educations/Educations.jsx'
+import ClassicEvolvedPage from './editions/ClassicEvolvedPage.jsx';
+
 import './App.css'
 import './Contact.css'
 
@@ -16,9 +18,9 @@ import './Contact.css'
 const THEMES = [
       { id: 'dark', label: 'Forest (Dark)' },
       { id: 'light', label: 'Sage (Light)' },
+      { id: 'mojave', label: 'Streetlight (Darkest)' },
       { id: 'sand', label: 'Sand (Warm)' },  
       { id: 'espresso', label: 'Charcoal (Darker)' },
-      { id: 'mojave', label: 'Streetlight (Darkest)' },
       { id: 'slate', label: 'Glacier (Lighter)' },
       { id: 'hotdog', label: 'Hotdog Stand 🌭' },                                                                
       { id: 'bubblegum', label: 'Bubblegum Pop 🫧' },                                                            
@@ -47,6 +49,21 @@ function App() {
       return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const isEvolved = new URLSearchParams(window.location.search).has('nav');
+  
+      useEffect(() => {
+        if (isEvolved) {
+          document.documentElement.setAttribute('data-edition', 'classicEvolved');
+        } else {
+          document.documentElement.removeAttribute('data-edition');
+        }
+      }, [isEvolved]);
+  
+      if (isEvolved) {
+        return <ClassicEvolvedPage />;
+      }
+
+
 
   return (
     <>
@@ -64,7 +81,7 @@ function App() {
             <div className='home-quick-access'> 
               <a href='https://www.linkedin.com/in/muhammad-alafifi/' target='_blank' className='home-quick-access-buttons'>LinkedIn</a>
               <a href='https://github.com/al3afifi' target='_blank' className='home-quick-access-buttons'>GitHub</a>
-              <a href='/Muhammad Alafifi resume.pdf' target='_blank' className='home-quick-access-buttons'>Resume</a>
+              <a href='Muhammad Alafifi resume.pdf' target='_blank' className='home-quick-access-buttons'>Resume</a>
             </div>
             
           </div>
