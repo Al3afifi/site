@@ -229,3 +229,11 @@ html[data-edition="classicEvolved"] {
     }
     html[data-edition] body { min-width: 0; display: block; }
     html[data-edition] #root { width: 100%; max-width: 100%; margin: 0; text-align: center; }
+
+  html[data-edition="ridgeHome"] {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-size: 16px;
+    }
+    html[data-edition] body { min-width: 0; display: block; }
+    html[data-edition] #root { width: 100%; max-width: 100%; margin: 0; text-align: left; }

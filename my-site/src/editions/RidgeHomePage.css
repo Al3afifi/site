@@ -131,6 +131,7 @@
   height: clamp(110px, 12vw, 158px);
   object-fit: cover;
   border: 1px solid #dda15e;
+  /* border-radius: 10px; */
   flex-shrink: 0;
 }
 
@@ -205,6 +206,22 @@
   color: #dda15e;
   opacity: 0.9;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* Full-width wrapper so Projects particles span behind nav & content */
+.rh-body-outer {
+  position: relative;
+  width: 100%;
+}
+
+.rh-particles-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /* Split layout below hero */
@@ -834,8 +851,8 @@
 .rh-outro-gap {
   position: relative;
   z-index: 1;
-  height: 45vh;
-  min-height: 220px;
+  height: calc(100svh - 240px);
+  min-height: 0;
   pointer-events: none;
 }
 

@@ -10,6 +10,7 @@ import Experiences from './experiences/Experiences.jsx'
 import Projects from './projects/Projects.jsx'
 import Educations from './educations/Educations.jsx'
 import ClassicEvolvedPage from './editions/ClassicEvolvedPage.jsx';
+import RidgeHomePage from './editions/RidgeHomePage.jsx';
 
 import './App.css'
 import './Contact.css'
@@ -63,6 +64,12 @@ function App() {
         return <ClassicEvolvedPage />;
       }
 
+      const isRidge = new URLSearchParams(window.location.search).has('new');
+        useEffect(() => {
+          if (isRidge) document.documentElement.setAttribute('data-edition', 'ridgeHome');
+          else document.documentElement.removeAttribute('data-edition');
+        }, [isRidge]);
+        if (isRidge) return <RidgeHomePage />;
 
 
   return (

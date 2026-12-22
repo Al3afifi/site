@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, Fragment } from 'react';
+import ParticlesBackground from '../components/ParticlesBackground.jsx';
 // TODO: Re-enable ProjectMiniPreview once mini demos are finished
-import EditionSwitcher from './EditionSwitcher.jsx';
 import {
   PROFILE,
   PHOTOS,
@@ -33,12 +33,12 @@ const NAV_ITEMS = [
 ];
 
 const SECTION_PHOTO_MAP = {
-  'rh-about': 'rainier',
+  'rh-about': 'sunset2',
   'rh-skills': 'chania',
-  'rh-experience': 'cascade',
+  'rh-experience': 'petra',
   'rh-projects': 'yosemite',
-  'rh-education': 'petra',
-  'rh-contact': 'rainier',
+  'rh-education': 'rainier',
+  'rh-contact': 'cascade',
 };
 
 const SKILL_ALIASES = {
@@ -111,8 +111,10 @@ function RidgeHomePage({ edition, onSelectEdition }) {
   const [showBgOverlay, setShowBgOverlay] = useState(true);
   const [photoChoice, setPhotoChoice] = useState('auto');
   const [displayOpen, setDisplayOpen] = useState(false);
+  const [projectsBand, setProjectsBand] = useState({ top: 0, height: 0 });
 
   const bgRef = useRef(null);
+  const bodyOuterRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -180,6 +182,34 @@ function RidgeHomePage({ edition, onSelectEdition }) {
     return () => {
       io.disconnect();
       window.removeEventListener('scroll', checkBottom);
+    };
+  }, []);
+
+  useEffect(() => {
+    const outerEl = bodyOuterRef.current;
+    const projectsEl = document.getElementById('rh-projects');
+    if (!outerEl || !projectsEl) return undefined;
+
+    const measure = () => {
+      const outerRect = outerEl.getBoundingClientRect();
+      const projRect = projectsEl.getBoundingClientRect();
+      const top = Math.round(projRect.top - outerRect.top);
+      const height = Math.round(projRect.height);
+      setProjectsBand((prev) =>
+        prev.top === top && prev.height === height ? prev : { top, height }
+      );
+    };
+
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro) {
+      ro.observe(outerEl);
+      ro.observe(projectsEl);
+    }
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', measure);
     };
   }, []);
 
@@ -257,7 +287,7 @@ function RidgeHomePage({ edition, onSelectEdition }) {
           </div>
 
           <div className="rh-hero-footer">
-            <a href="#rh-about" className="rh-scroll-hint">View Portfolio ↓</a>
+            <a href="#rh-about" className="rh-scroll-hint">Portfolio ↓</a>
             <span className="rh-hero-credit">
               {heroPhoto.id === 'sunset2'
                 ? 'Photo by Me! @ The Mojave Desert'
@@ -267,7 +297,18 @@ function RidgeHomePage({ edition, onSelectEdition }) {
         </div>
       </section>
 
-      {/* Split Layout */}
+      {/* Split Layout with full-width particles band locked vertically to Projects */}
+      <div className="rh-body-outer" ref={bodyOuterRef}>
+        {projectsBand.height > 0 && (
+          <div
+            className="rh-particles-band"
+            style={{ top: `${projectsBand.top}px`, height: `${projectsBand.height}px` }}
+            aria-hidden="true"
+          >
+            <ParticlesBackground id="rh-projects-particles" theme={theme} />
+          </div>
+        )}
+
       <div className="rh-layout">
         <aside className="rh-sidebar" aria-label="Primary navigation">
           <div className="rh-identity">
@@ -605,15 +646,11 @@ function RidgeHomePage({ edition, onSelectEdition }) {
           </section>
         </main>
       </div>
+      </div>
 
       {/* Scenic gap after Contact to enjoy the backdrop photo (only when overlay is On) */}
       {showBgOverlay && <div className="rh-outro-gap" aria-hidden="true" />}
 
-      <EditionSwitcher
-        edition={edition}
-        onSelectEdition={onSelectEdition}
-        variant="ridgeHome"
-      />
     </div>
   );
 }
