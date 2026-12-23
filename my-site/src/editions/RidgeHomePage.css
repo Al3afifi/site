@@ -190,11 +190,25 @@
 }
 
 .rh-scroll-hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   color: #fefae0;
   border: 1px solid rgba(254, 250, 224, 0.45);
-  padding: 4px 12px;
-  background-color: rgba(16, 22, 10, 0.28);
+  padding: 5px 14px;
+  background-color: rgba(16, 22, 10, 0.34);
   transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.rh-scroll-hint-particles {
+  opacity: 0.9;
+}
+
+.rh-scroll-hint-label {
+  position: relative;
+  z-index: 1;
 }
 
 .rh-scroll-hint:hover {
@@ -591,8 +605,8 @@
 
 /* Skills section */
 .rh-skills-hint {
-  margin: -10px 0 16px;
-  font-size: 0.9rem;
+  margin: 16px 0 -16px;
+  font-size: 0.75rem;
   opacity: 0.78;
 }
 
@@ -851,7 +865,7 @@
 .rh-outro-gap {
   position: relative;
   z-index: 1;
-  height: calc(100svh - 240px);
+  height: calc(100svh - 260px);
   min-height: 0;
   pointer-events: none;
 }

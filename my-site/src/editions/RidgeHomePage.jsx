@@ -36,9 +36,28 @@ const SECTION_PHOTO_MAP = {
   'rh-about': 'sunset2',
   'rh-skills': 'chania',
   'rh-experience': 'petra',
-  'rh-projects': 'yosemite',
-  'rh-education': 'rainier',
+  'rh-projects': 'rainier',
+  'rh-education': 'yosemite',
   'rh-contact': 'cascade',
+};
+
+const PORTFOLIO_BTN_PARTICLES = {
+  particles: {
+    number: { value: 2, density: { enable: false } },
+    opacity: { value: 0.5 },
+    size: { value: { min: 0.8, max: 1.8 } },
+    links: { enable: true, distance: 34, opacity: 0.45, width: 0.8 },
+    move: { enable: true, speed: 0.75, direction: 'none', outModes: { default: 'out' } },
+  },
+  interactivity: {
+    events: {
+      onHover: { enable: true, mode: 'grab' },
+      onClick: { enable: false },
+    },
+    modes: {
+      grab: { distance: 45, links: { opacity: 0.85 } },
+    },
+  },
 };
 
 const SKILL_ALIASES = {
@@ -287,7 +306,15 @@ function RidgeHomePage({ edition, onSelectEdition }) {
           </div>
 
           <div className="rh-hero-footer">
-            <a href="#rh-about" className="rh-scroll-hint">Portfolio ↓</a>
+            <a href="#rh-about" className="rh-scroll-hint">
+              <ParticlesBackground
+                id="rh-portfolio-btn-particles"
+                className="rh-scroll-hint-particles"
+                theme={theme}
+                optionsOverride={PORTFOLIO_BTN_PARTICLES}
+              />
+              <span className="rh-scroll-hint-label">Portfolio ↓</span>
+            </a>
             <span className="rh-hero-credit">
               {heroPhoto.id === 'sunset2'
                 ? 'Photo by Me! @ The Mojave Desert'
@@ -338,6 +365,7 @@ function RidgeHomePage({ edition, onSelectEdition }) {
 
           {selectedSkills.length > 0 && (
             <div className="rh-filters" aria-label="Active skill highlights">
+            {/* <div style={{fontSize: '0.7em', opacity: '0.7', marginTop: '-8px'}}>Highlighted skills:</div> */}
               {selectedSkills.map((sk) => (
                 <button key={sk} type="button" onClick={() => toggleSkill(sk)}>
                   {sk} ×
@@ -464,7 +492,6 @@ function RidgeHomePage({ edition, onSelectEdition }) {
           {/* Skills placed directly before Experience & Projects for fast highlighting */}
           <section id="rh-skills" className="rh-panel">
             <h2 className="rh-section-title">Skills</h2>
-            <p className="rh-skills-hint">Click any skill to highlight matching roles and projects below.</p>
             <div className="rh-skill-matrix">
               {SKILLS_GROUPS.map((g) => (
                 <div key={g.key} className="rh-skill-row">
@@ -485,6 +512,8 @@ function RidgeHomePage({ edition, onSelectEdition }) {
                 </div>
               ))}
             </div>
+
+            <p className="rh-skills-hint">Click any skill to highlight matching roles and projects below.</p>
           </section>
 
           {/* Experience */}
