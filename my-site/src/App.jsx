@@ -11,6 +11,7 @@ import Projects from './projects/Projects.jsx'
 import Educations from './educations/Educations.jsx'
 import ClassicEvolvedPage from './editions/ClassicEvolvedPage.jsx';
 import RidgeHomePage from './editions/RidgeHomePage.jsx';
+import HeatProjectPage from './projects/heat2d/HeatProjectPage.jsx';
 
 import './App.css'
 import './Contact.css'
@@ -33,6 +34,43 @@ function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'slate');
   const [themeOpen, setThemeOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [search, setSearch] = useState(() => window.location.search);
+
+  useEffect(() => {
+    const onPopState = () => setSearch(window.location.search);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const params = new URLSearchParams(search);
+  const activeProject = params.get('project');
+  const isEvolved = params.has('nav');
+  const isRidge = params.has('new');
+
+  const openProject = (slug) => {
+    const next = new URLSearchParams(window.location.search);
+    next.set('project', slug);
+    const url = `${window.location.pathname}?${next.toString()}`;
+    window.history.pushState({}, '', url);
+    setSearch(`?${next.toString()}`);
+  };
+
+  const closeProject = () => {
+    const next = new URLSearchParams(window.location.search);
+    const returningToRidge = next.has('new');
+    next.delete('project');
+    const qs = next.toString();
+    const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.pushState({}, '', url);
+    setSearch(qs ? `?${qs}` : '');
+    const targetId = returningToRidge ? 'rh-projects' : 'projects_page';
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    });
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -50,26 +88,27 @@ function App() {
       return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isEvolved = new URLSearchParams(window.location.search).has('nav');
-  
-      useEffect(() => {
-        if (isEvolved) {
-          document.documentElement.setAttribute('data-edition', 'classicEvolved');
-        } else {
-          document.documentElement.removeAttribute('data-edition');
-        }
-      }, [isEvolved]);
-  
-      if (isEvolved) {
-        return <ClassicEvolvedPage />;
-      }
+  useEffect(() => {
+    if (activeProject === 'heat-2d' || isRidge) {
+      document.documentElement.setAttribute('data-edition', 'ridgeHome');
+    } else if (isEvolved) {
+      document.documentElement.setAttribute('data-edition', 'classicEvolved');
+    } else {
+      document.documentElement.removeAttribute('data-edition');
+    }
+  }, [activeProject, isRidge, isEvolved]);
 
-      const isRidge = new URLSearchParams(window.location.search).has('new');
-        useEffect(() => {
-          if (isRidge) document.documentElement.setAttribute('data-edition', 'ridgeHome');
-          else document.documentElement.removeAttribute('data-edition');
-        }, [isRidge]);
-        if (isRidge) return <RidgeHomePage />;
+  if (activeProject === 'heat-2d') {
+    return <HeatProjectPage onBack={closeProject} />;
+  }
+
+  if (isEvolved) {
+    return <ClassicEvolvedPage />;
+  }
+
+  if (isRidge) {
+    return <RidgeHomePage onOpenProject={openProject} />;
+  }
 
 
   return (
@@ -104,7 +143,7 @@ function App() {
 
       <About/>
       <Experiences/>
-      <Projects theme={theme}/>
+      <Projects theme={theme} onOpenProject={openProject} />
       <Educations/>
 
       <div id="contact_page">

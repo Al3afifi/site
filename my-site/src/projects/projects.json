@@ -1,13 +1,14 @@
 [
   {
     "id": 1,
+    "slug": "heat-2d",
     "title": "2D Heat Equation Simulation Using Parallel Computing",
     "myTitle": "Project Developer",
     "description": [
-      "Implemented a 2D heat equation solver in C++ using MPI for distributed memory parallelism and NVIDIA’s CUDA for GPU acceleration, benchmarking strong and weak scaling across more parallelized systems.",
-      "Achieved an 864x speedup over serial by deploying 12 GPUs on the AiMOS supercomputer, applying row-wise domain decomposition, “halo” region exchange via MPI p2p communication, and shared memory to optimize GPU memory access."
+      "Implemented a 2D heat equation solver (2000×2000 grid, 50,000 steps) in C/C++ comparing serial, MPI, CUDA, and hybrid MPI/CUDA with MPI I/O (MPI_File_write_ordered) across three initial states.",
+      "Achieved 864.94× speedup vs. local serial C++ (5224 s → ~6 s) across 12 GPUs on the AiMOS supercomputer using row-wise domain decomposition and MPI_Sendrecv halo exchange; measured 1.48× strong scaling (1→12 GPUs) and ~7× MPI I/O speedup."
     ],
-    "skills": ["C++", "C", "MPI", "CUDA", "Parallel Computing", "POSIX threads", "Distributed Systems"],
+    "skills": ["C++", "C", "MPI", "CUDA", "Parallel Computing", "Distributed Systems"],
     "links": {
       "github": "",
       "live": ""

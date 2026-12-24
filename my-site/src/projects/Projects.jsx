@@ -2,7 +2,7 @@ import './Projects.css';
 import projectsData from './projects.json';
 import ParticlesBackground from '../components/ParticlesBackground';
 
-function Projects({ theme, showParticles = true, onSelectSkill, matchesSkill }) {
+function Projects({ theme, showParticles = true, onSelectSkill, matchesSkill, onOpenProject }) {
     return (
         <div id="projects_page">
             {showParticles && <ParticlesBackground id="particles-js" theme={theme} />}
@@ -72,7 +72,7 @@ function Projects({ theme, showParticles = true, onSelectSkill, matchesSkill }) 
                                     </div>
                                 )}
 
-                                {hasLinks && (
+                                {(hasLinks || project.slug === 'heat-2d') && (
                                     <div className="project-buttons">
                                         {project.links?.github && (
                                             <a
@@ -103,6 +103,15 @@ function Projects({ theme, showParticles = true, onSelectSkill, matchesSkill }) 
                                             >
                                                 View Project
                                             </a>
+                                        )}
+                                        {project.slug === 'heat-2d' && onOpenProject && (
+                                            <button
+                                                type="button"
+                                                className="project-button"
+                                                onClick={() => onOpenProject('heat-2d')}
+                                            >
+                                                Case Study &amp; Live Demo
+                                            </button>
                                         )}
                                     </div>
                                 )}

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, Fragment } from 'react';
 import ParticlesBackground from '../components/ParticlesBackground.jsx';
-// TODO: Re-enable ProjectMiniPreview once mini demos are finished
+import HeatMiniDemo from '../projects/heat2d/HeatMiniDemo.jsx';
+// TODO: Re-enable ProjectMiniPreview once remaining mini demos are finished
 import {
   PROFILE,
   PHOTOS,
@@ -122,7 +123,7 @@ function ResumeIcon() {
  *  - Nav bar prioritizes key info; Display panel (collapsed by default) holds
  *    bg photo toggle, image swapper, and all 8 Classic themes
  */
-function RidgeHomePage({ edition, onSelectEdition }) {
+function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
   const [selectedSkills, setSelectedSkills] = useState([]);
   const [scrolled, setScrolled] = useState(false);
@@ -561,31 +562,48 @@ function RidgeHomePage({ edition, onSelectEdition }) {
             <div className="rh-proj-list">
               {PROJECTS.map((proj) => {
                 const matched = itemMatches(proj.skills);
+                const isHeatDemo = proj.slug === 'heat-2d';
                 return (
-                  <article key={proj.id} className={`rh-proj ${matched ? 'is-matched' : ''}`}>
-                    {/* TODO: Add project mini demo preview back here once finished */}
+                  <article
+                    key={proj.id}
+                    className={`rh-proj ${matched ? 'is-matched' : ''} ${isHeatDemo ? 'has-demo' : ''}`}
+                  >
+                    {isHeatDemo && (
+                      <HeatMiniDemo onOpen={() => onOpenProject?.('heat-2d')} />
+                    )}
                     <div>
                       <div className="rh-meta">
                         <span>{proj.myTitle}</span>
-                        {(proj.links?.github || proj.links?.live || proj.link) && (
-                          <div className="rh-proj-links">
-                            {proj.links?.github && (
-                              <a href={proj.links.github} target="_blank" rel="noreferrer">
-                                GitHub
-                              </a>
-                            )}
-                            {proj.links?.live && (
-                              <a href={proj.links.live} target="_blank" rel="noreferrer">
-                                Live Demo
-                              </a>
-                            )}
-                            {proj.link && !proj.links && (
-                              <a href={proj.link} target="_blank" rel="noreferrer">
-                                View Project
-                              </a>
-                            )}
-                          </div>
-                        )}
+                        <div className="rh-proj-links-col">
+                          {(proj.links?.github || proj.links?.live || proj.link) && (
+                            <div className="rh-proj-links">
+                              {proj.links?.github && (
+                                <a href={proj.links.github} target="_blank" rel="noreferrer">
+                                  GitHub
+                                </a>
+                              )}
+                              {proj.links?.live && (
+                                <a href={proj.links.live} target="_blank" rel="noreferrer">
+                                  Live Demo
+                                </a>
+                              )}
+                              {proj.link && !proj.links && (
+                                <a href={proj.link} target="_blank" rel="noreferrer">
+                                  View Project
+                                </a>
+                              )}
+                            </div>
+                          )}
+                          {isHeatDemo && (
+                            <button
+                              type="button"
+                              className="rh-proj-case-btn"
+                              onClick={() => onOpenProject?.('heat-2d')}
+                            >
+                              Case Study &amp; Live Demo →
+                            </button>
+                          )}
+                        </div>
                       </div>
                       <h3>{proj.title}</h3>
                       <ul>
