@@ -131,10 +131,16 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
   const [showBgOverlay, setShowBgOverlay] = useState(true);
   const [photoChoice, setPhotoChoice] = useState('auto');
   const [displayOpen, setDisplayOpen] = useState(false);
+  const [photoViewOpen, setPhotoViewOpen] = useState(false);
+  const [outroGapHeight, setOutroGapHeight] = useState(null);
   const [projectsBand, setProjectsBand] = useState({ top: 0, height: 0 });
 
   const bgRef = useRef(null);
   const bodyOuterRef = useRef(null);
+  const contactRef = useRef(null);
+  const pendingPhotoScrollRef = useRef(false);
+
+  const isPhotoView = showBgOverlay && photoViewOpen;
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -233,6 +239,50 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isPhotoView) {
+      setOutroGapHeight(null);
+      pendingPhotoScrollRef.current = false;
+      return undefined;
+    }
+
+    const contactEl = contactRef.current;
+    if (!contactEl) return undefined;
+
+    const measureGap = () => {
+      const contactRect = contactEl.getBoundingClientRect();
+      const topOffset = parseFloat(window.getComputedStyle(contactEl).scrollMarginTop) || 0;
+      const layoutEl = contactEl.closest('.rh-layout');
+      const layoutBottomPad = layoutEl
+        ? parseFloat(window.getComputedStyle(layoutEl).paddingBottom) || 0
+        : 0;
+      const needed = Math.max(
+        0,
+        Math.round(window.innerHeight - contactRect.height - layoutBottomPad - topOffset)
+      );
+      setOutroGapHeight(needed);
+    };
+
+    measureGap();
+    window.addEventListener('resize', measureGap, { passive: true });
+    return () => window.removeEventListener('resize', measureGap);
+  }, [isPhotoView]);
+
+  useEffect(() => {
+    if (!isPhotoView || outroGapHeight === null || !pendingPhotoScrollRef.current) return;
+    pendingPhotoScrollRef.current = false;
+    contactRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [isPhotoView, outroGapHeight]);
+
+  const togglePhotoView = () => {
+    if (!showBgOverlay) return;
+    setPhotoViewOpen((open) => {
+      const next = !open;
+      if (next) pendingPhotoScrollRef.current = true;
+      return next;
+    });
+  };
+
   const toggleSkill = (skill) => {
     setSelectedSkills((prev) => {
       const exists = prev.some((s) => skillsMatch(s, skill));
@@ -256,7 +306,7 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
     <div id="rh-top" className="ridge-home">
       {/* Optional full-viewport scroll-crossfading background overlay */}
       <div
-        className={`rh-backdrop ${showBgOverlay ? '' : 'is-off'}`}
+        className={`rh-backdrop ${showBgOverlay ? '' : 'is-off'} ${isPhotoView ? 'is-photo-view' : ''}`}
         ref={bgRef}
         aria-hidden="true"
       >
@@ -338,7 +388,10 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
         )}
 
       <div className="rh-layout">
-        <aside className="rh-sidebar" aria-label="Primary navigation">
+        <aside
+          className={`rh-sidebar ${isPhotoView ? 'is-photo-view' : ''}`}
+          aria-label="Primary navigation"
+        >
           <div className="rh-identity">
             <img
               src={scrolled ? PHOTOS.headshot2 : PHOTOS.headshot}
@@ -412,7 +465,13 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
                   <button
                     type="button"
                     className={`rh-switch ${showBgOverlay ? 'is-on' : ''}`}
-                    onClick={() => setShowBgOverlay((v) => !v)}
+                    onClick={() => {
+                      setShowBgOverlay((v) => {
+                        const next = !v;
+                        if (!next) setPhotoViewOpen(false);
+                        return next;
+                      });
+                    }}
                     aria-pressed={showBgOverlay}
                   >
                     {showBgOverlay ? 'On' : 'Off'}
@@ -449,6 +508,14 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
                       ))}
                     </div>
                     <span className='rh-hero-credit' style={{fontSize: '0.6em', color: 'currentColor'}}>all photos taken by me!</span>
+                    <button
+                      type="button"
+                      className={`rh-photo-view-btn rh-photo-view-btn--sidebar ${isPhotoView ? 'is-active' : ''}`}
+                      onClick={togglePhotoView}
+                      aria-pressed={isPhotoView}
+                    >
+                      {isPhotoView ? 'Lock photo view' : 'View photo below'}
+                    </button>
                   </div>
                 )}
 
@@ -664,7 +731,11 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
           </section>
 
           {/* Contact & more (matches Classic Evolved) */}
-          <section id="rh-contact" className="rh-panel rh-contact-panel">
+          <section
+            id="rh-contact"
+            ref={contactRef}
+            className={`rh-panel rh-contact-panel ${isPhotoView ? 'is-photo-view' : ''}`}
+          >
             <hr className="rh-contact-divider" />
             <h2 className="rh-section-title rh-contact-title">Contact &amp; more</h2>
             <div className="rh-contact-row">
@@ -672,31 +743,50 @@ function RidgeHomePage({ edition, onSelectEdition, onOpenProject }) {
                 Email: <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
               </p>
             </div>
-            <div className="rh-contact-row">
-              <p>
-                LinkedIn:{' '}
-                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
-                  linkedin.com/in/muhammad-alafifi/
-                </a>
-              </p>
-              <p>
-                GitHub:{' '}
-                <a
-                  href="https://github.com/Al3afifi?tab=overview&from=2023-12-01&to=2023-12-31"
-                  target="_blank"
-                  rel="noreferrer"
+            <div className={`rh-contact-row ${showBgOverlay ? 'rh-contact-row--links' : ''}`}>
+              {showBgOverlay && <div className="rh-contact-row-spacer" aria-hidden="true" />}
+              <div className="rh-contact-links-group">
+                <p>
+                  LinkedIn:{' '}
+                  <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+                    linkedin.com/in/muhammad-alafifi/
+                  </a>
+                </p>
+                <p>
+                  GitHub:{' '}
+                  <a
+                    href="https://github.com/Al3afifi?tab=overview&from=2023-12-01&to=2023-12-31"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    github.com/al3afifi/
+                  </a>
+                </p>
+              </div>
+              {showBgOverlay && (
+                <button
+                  type="button"
+                  className={`rh-photo-view-btn rh-photo-view-btn--contact ${isPhotoView ? 'is-active' : ''}`}
+                  onClick={togglePhotoView}
+                  aria-pressed={isPhotoView}
                 >
-                  github.com/al3afifi/
-                </a>
-              </p>
+                  {isPhotoView ? 'Lock photo' : 'View photo'}
+                </button>
+              )}
             </div>
           </section>
         </main>
       </div>
       </div>
 
-      {/* Scenic gap after Contact to enjoy the backdrop photo (only when overlay is On) */}
-      {showBgOverlay && <div className="rh-outro-gap" aria-hidden="true" />}
+      {/* Scenic gap after Contact unlocked by the photo view button */}
+      {isPhotoView && outroGapHeight !== null && (
+        <div
+          className="rh-outro-gap"
+          style={{ height: `${outroGapHeight}px` }}
+          aria-hidden="true"
+        />
+      )}
 
     </div>
   );
